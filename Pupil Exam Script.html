@@ -1,0 +1,146 @@
+HTML
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body { font-family: 'Georgia', serif; background-color: #fdf5e6; color: #333; padding: 40px; line-height: 1.6; max-width: 800px; margin: auto; }
+        h1, h2 { text-align: center; color: #2c3e50; border-bottom: 2px solid #2c3e50; padding-bottom: 10px; }
+        .script-block { margin-bottom: 15px; padding: 15px; background: white; border: 1px solid #dcdcdc; border-radius: 8px; transition: background 0.3s; display: flex; justify-content: space-between; align-items: center; }
+        .highlighted { background-color: #d4edda !important; border-color: #c3e6cb; }
+        .input-section { margin-bottom: 20px; padding: 15px; background: #eee; border-radius: 5px; }
+        .input-row { margin-bottom: 10px; }
+        input { padding: 5px; border: 1px solid #999; border-radius: 3px; width: 120px; }
+        button { cursor: pointer; padding: 10px 20px; background-color: #2c3e50; color: white; border: none; border-radius: 4px; font-weight: bold; margin-left: 10px; }
+        button:hover { background-color: #34495e; }
+    </style>
+</head>
+<body>
+
+    <h1>Pupil Exam Script</h1>
+
+    <div class="input-section">
+        <div class="input-row"><strong>Host:</strong> <input type="text" id="hostRank" placeholder="Rank"> <input type="text" id="hostName" placeholder="Username"></div>
+        <div class="input-row"><strong>Co-host:</strong> <input type="text" id="coRank" placeholder="Rank"> <input type="text" id="coName" placeholder="Username"></div>
+        <strong>Guests:</strong><br>
+        <div id="guestInputs">
+            <input type="text" class="gRank" placeholder="Rank 1"> <input type="text" class="gName" placeholder="Name 1"><br>
+            <input type="text" class="gRank" placeholder="Rank 2"> <input type="text" class="gName" placeholder="Name 2"><br>
+            <input type="text" class="gRank" placeholder="Rank 3"> <input type="text" class="gName" placeholder="Name 3"><br>
+            <input type="text" class="gRank" placeholder="Rank 4"> <input type="text" class="gName" placeholder="Name 4"><br>
+            <input type="text" class="gRank" placeholder="Rank 5"> <input type="text" class="gName" placeholder="Name 5"><br>
+            <input type="text" class="gRank" placeholder="Rank 6"> <input type="text" class="gName" placeholder="Name 6"><br>
+            <input type="text" class="gRank" placeholder="Rank 7"> <input type="text" class="gName" placeholder="Name 7"><br>
+            <input type="text" class="gRank" placeholder="Rank 8"> <input type="text" class="gName" placeholder="Name 8"><br>
+            <input type="text" class="gRank" placeholder="Rank 9"> <input type="text" class="gName" placeholder="Name 9">
+        </div>
+    </div>
+
+    <div class="section"><h2>BEGINNING PHASE</h2>
+        <div class="script-block"><p>As attendees form STS, ensure that PTS is kept.</p></div>
+        <div class="script-block"><p id="s1">Welcome to this Pupil Exam. I will be your host today, [RANK] [USERNAME].</p><button onclick="copyAndHighlight('s1', 'Welcome to this Pupil Exam. I will be your host today, ' + document.getElementById('hostRank').value + ' ' + document.getElementById('hostName').value + '.')">Copy</button></div>
+        <div class="script-block"><p id="s2">This is my co-host, [RANK] [USERNAME], and they will be assisting me throughout this event.</p><button onclick="copyAndHighlight('s2', 'This is my co-host, ' + document.getElementById('coRank').value + ' ' + document.getElementById('coName').value + ', and they will be assisting me throughout this event.')">Copy</button></div>
+        <div class="script-block"><p id="s3">We are also joined by [GUESTS].</p><button onclick="copyGuestScript('s3')">Copy</button></div>
+    </div>
+
+    <!-- Rest of your script... -->
+    <div class="section"><h2>PART I - TOUR OF THE TEMPLE</h2>
+        <div class="script-block"><p id="s4">Let's begin with a guided tour of the Eastern Temple.</p><button onclick="copyAndHighlight('s4', 'Let\'s begin with a guided tour of the Eastern Temple.')">Copy</button></div>
+        <div class="script-block"><p id="s5">On your toes, and follow me.</p><button onclick="copyAndHighlight('s5', 'On your toes, and follow me.')">Copy</button></div>
+        <div class="script-block"><p id="s6">This is our Ceremony and Council Room. Here, you will find special seating for honored guests, marked along the sides.</p><button onclick="copyAndHighlight('s6', 'This is our Ceremony and Council Room. Here, you will find special seating for honored guests, marked along the sides.')">Copy</button></div>
+        <div class="script-block"><p id="s7">While sitting here is not strictly forbidden, it is a courtesy not to do so during special events or exams.</p><button onclick="copyAndHighlight('s7', 'While sitting here is not strictly forbidden, it is a courtesy not to do so during special events or exams.')">Copy</button></div>
+        <div class="script-block"><p id="s8">Over here, you'll find the Eastern Temple seats.</p><button onclick="copyAndHighlight('s8', 'Over here, you\'ll find the Eastern Temple seats.')">Copy</button></div>
+        <div class="script-block"><p id="s9">Unlike other temples where such seating is reserved only for council members, we encourage non-council members to sit here for enlightenment outside of special events.</p><button onclick="copyAndHighlight('s9', 'Unlike other temples where such seating is reserved only for council members, we encourage non-council members to sit here for enlightenment outside of special events.')">Copy</button></div>
+        <div class="script-block"><p id="s10">This area is primarily shared between the Elder of Secrets and the Elder of Virtue, as well as our general council—those of Senior Monk rank and above.</p><button onclick="copyAndHighlight('s10', 'This area is primarily shared between the Elder of Secrets and the Elder of Virtue, as well as our general council—those of Senior Monk rank and above.')">Copy</button></div>
+        <div class="script-block"><p id="s11">Let’s head outside!</p><button onclick="copyAndHighlight('s11', 'Let’s head outside!')">Copy</button></div>
+        <div class="script-block"><p id="s12">Fly with me, as this is a bit of a walk.</p><button onclick="copyAndHighlight('s12', 'Fly with me, as this is a bit of a walk.')">Copy</button></div>
+        <div class="script-block"><p id="s13">This is the area where we currently hold our combat exams. You will become more familiar with it during your upcoming Disciple Exam.</p><button onclick="copyAndHighlight('s13', 'This is the area where we currently hold our combat exams. You will become more familiar with it during your upcoming Disciple Exam.')">Copy</button></div>
+        <div class="script-block"><p id="s14">It is also the main area for the public branch of the Sentinel Combat Corps, a branch led by a Senior Monk under the authority of the Elder of Wisdom.</p><button onclick="copyAndHighlight('s14', 'It is also the main area for the public branch of the Sentinel Combat Corps, a branch led by a Senior Monk under the authority of the Elder of Wisdom.')">Copy</button></div>
+        <div class="script-block"><p id="s15">This will be a long flight, so I hope your stamina holds. Aim down for increased speed.</p><button onclick="copyAndHighlight('s15', 'This will be a long flight, so I hope your stamina holds. Aim down for increased speed.')">Copy</button></div>
+        <div class="script-block"><p id="s16">This is the Zephyr Events Assembly. This group is run by a Senior Monk, under the Elder of Pride. The seat at the top is designated not only for Herald Yakend, but for that Elder.</p><button onclick="copyAndHighlight('s16', 'This is the Zephyr Events Assembly. This group is run by a Senior Monk, under the Elder of Pride. The seat at the top is designated not only for Herald Yakend, but for that Elder.')">Copy</button></div>
+        <div class="script-block"><p id="s17">This area is where events are expected to begin, and events with other nations are also held here, so long as they are not promotion ceremonies.</p><button onclick="copyAndHighlight('s17', 'This area is where events are expected to begin, and events with other nations are also held here, so long as they are not promotion ceremonies.')">Copy</button></div>
+        <div class="script-block"><p id="s18">Let’s head to the next location. Follow me on your scooter!</p><button onclick="copyAndHighlight('s18', 'Let’s head to the next location. Follow me on your scooter!')">Copy</button></div>
+        <div class="script-block"><p id="s19">This is the Zephyr Engagement Office. They deal with matters of inactivity and are the ones you contact to switch divisions between Elders.</p><button onclick="copyAndHighlight('s19', 'This is the Zephyr Engagement Office. They deal with matters of inactivity and are the ones you contact to switch divisions between Elders.')">Copy</button></div>
+        <div class="script-block"><p id="s20">However, they cannot assist you in switching between the Zephyr and the Sentinels. Doing so requires being placed back below those ranks to take the trials again.</p><button onclick="copyAndHighlight('s20', 'However, they cannot assist you in switching between the Zephyr and the Sentinels. Doing so requires being placed back below those ranks to take the trials again.')">Copy</button></div>
+        <div class="script-block"><p id="s21">A little further up, we have the Zephyr Keepers of Records. They detail every action all Ventarii perform and will be the first to note both good and bad deeds.</p><button onclick="copyAndHighlight('s21', 'A little further up, we have the Zephyr Keepers of Records. They detail every action all Ventarii perform and will be the first to note both good and bad deeds.')">Copy</button></div>
+        <div class="script-block"><p id="s22">To save time, we will now reset back to the spawn to view the rest.</p><button onclick="copyAndHighlight('s22', 'To save time, we will now reset back to the spawn to view the rest.')">Copy</button></div>
+        <div class="script-block"><p id="s23">Okay, we have two more places to look at, and then we will head directly into the Ceremony Room. So, let's take a short walk.</p><button onclick="copyAndHighlight('s23', 'Okay, we have two more places to look at, and then we will head directly into the Ceremony Room. So, let\'s take a short walk.')">Copy</button></div>
+        <div class="script-block"><p id="s24">This is the common ground for the Elder of Virtue. It is intended for them to host here, though they are not required to, as they also use the Ceremony Room as one of their spaces.</p><button onclick="copyAndHighlight('s24', 'This is the common ground for the Elder of Virtue. It is intended for them to host here, though they are not required to, as they also use the Ceremony Room as one of their spaces.')">Copy</button></div>
+        <div class="script-block"><p id="s25">And finally...</p><button onclick="copyAndHighlight('s25', 'And finally...')">Copy</button></div>
+        <div class="script-block"><p id="s26">This is the location for the private branch of the Sentinel Combat Corps. This is where Monk-plus inspections often, though not always, take place.</p><button onclick="copyAndHighlight('s26', 'This is the location for the private branch of the Sentinel Combat Corps. This is where Monk-plus inspections often, though not always, take place.')">Copy</button></div>
+        <div class="script-block"><p id="s27">It is also crucial to keep in mind that the Zephyr Ranking Association and Zephyr Events Assembly are permitted to work in all spaces to adequately perform their duties.</p><button onclick="copyAndHighlight('s27', 'It is also crucial to keep in mind that the Zephyr Ranking Association and Zephyr Events Assembly are permitted to work in all spaces to adequately perform their duties.')">Copy</button></div>
+        <div class="script-block"><p id="s28">Now, let's head into the Ceremony Room. Feel free to sit anywhere on the carpet in front of me as you wish.</p><button onclick="copyAndHighlight('s28', 'Now, let\'s head into the Ceremony Room. Feel free to sit anywhere on the carpet in front of me as you wish.')">Copy</button></div>
+        <div class="script-block"><p id="s29">Wonderful.</p><button onclick="copyAndHighlight('s29', 'Wonderful.')">Copy</button></div>
+        <div class="script-block"><p id="s30">Any questions so far?</p><button onclick="copyAndHighlight('s30', 'Any questions so far?')">Copy</button></div>
+        <div class="script-block"><p id="s31">So now that you've been acquainted with the Eastern Temple, I will give a little overview of who we are as a nation and what we do.</p><button onclick="copyAndHighlight('s31', 'So now that you've been acquainted with the Eastern Temple, I will give a little overview of who we are as a nation and what we do.')">Copy</button></div>
+    </div>
+
+    <div class="section"><h2>PART II - INTRODUCTION TO THE VENTARII</h2>
+        <div class="script-block"><p id="s32">Found in the Eastern Temple and the Ventarii Cavern, the Ventarii can often be seen soaring through the air on gliders or racing across the land atop an air scooter.</p><button onclick="copyAndHighlight('s32', 'Found in the Eastern Temple and the Ventarii Cavern, the Ventarii can often be seen soaring through the air on gliders or racing across the land atop an air scooter.')">Copy</button></div>
+        <div class="script-block"><p id="s33">Tales of the Northern and Southern temples have long been rumored, though nobody alive, save for Herald Yakend, has ever seen them.</p><button onclick="copyAndHighlight('s33', 'Tales of the Northern and Southern temples have long been rumored, though nobody alive, save for Herald Yakend, has ever seen them.')">Copy</button></div>
+        <div class="script-block"><p id="s34">While the Ventarii people prefer to avoid conflict, we are not afraid to fight to defend our ideals and our people.</p><button onclick="copyAndHighlight('s34', 'While the Ventarii people prefer to avoid conflict, we are not afraid to fight to defend our ideals and our people.')">Copy</button></div>
+        <div class="script-block"><p id="s35">Upon joining our ranks, you will be expected to adhere to our philosophies and dedicate yourself to our goals.</p><button onclick="copyAndHighlight('s35', 'Upon joining our ranks, you will be expected to adhere to our philosophies and dedicate yourself to our goals.')">Copy</button></div>
+        <div class="script-block"><p id="s36">At the moment, we are at war with several factions: Infernia, Terranis, and the Lotus Order. All sightings are to be treated as possibly violent.</p><button onclick="copyAndHighlight('s36', 'At the moment, we are at war with several factions: Infernia, Terranis, and the Lotus Order. All sightings are to be treated as possibly violent.')">Copy</button></div>
+        <div class="script-block"><p id="s37">Finally, there are four basic commands every Ventarii should know: PTS, PTL, STS, and SFL.</p><button onclick="copyAndHighlight('s37', 'Finally, there are four basic commands every Ventarii should know: PTS, PTL, STS, and SFL.')">Copy</button></div>
+        <div class="script-block"><p id="s38">PTS stands for “permission to speak.” When it is active, you must ask the host or co-host to speak in chat.</p><button onclick="copyAndHighlight('s38', 'PTS stands for “permission to speak.” When it is active, you must ask the host or co-host to speak in chat.')">Copy</button></div>
+        <div class="script-block"><p id="s39">PTL stands for "permission to leave.” If you have to leave an exam or event, please ask for it from the host or co-host before heading out.</p><button onclick="copyAndHighlight('s39', 'PTL stands for "permission to leave.” If you have to leave an exam or event, please ask for it from the host or co-host before heading out.')">Copy</button></div>
+        <div class="script-block"><p id="s40">STS stands for “shoulder to shoulder.” This means you should stand next to the other participants in a line.</p><button onclick="copyAndHighlight('s40', 'STS stands for “shoulder to shoulder.” This means you should stand next to the other participants in a line.')">Copy</button></div>
+        <div class="script-block"><p id="s41">SFL stands for “single-file line.” Stand in a straight line wherever the host or co-host tells you to.</p><button onclick="copyAndHighlight('s41', 'SFL stands for “single-file line.” Stand in a straight line wherever the host or co-host tells you to.')">Copy</button></div>
+    </div>
+
+    <div class="section"><h2>PART III - ZEPHYRS AND SENTINELS</h2>
+        <div class="script-block"><p id="s42">I will now briefly explain the two paths you may choose as you rank up: Zephyr and Sentinel.</p><button onclick="copyAndHighlight('s42', 'I will now briefly explain the two paths you may choose as you rank up: Zephyr and Sentinel.')">Copy</button></div>
+        <div class="script-block"><p id="s43">Once you become a monk, our first MR rank, you face a choice between these two branches.</p><button onclick="copyAndHighlight('s43', 'Once you become a monk, our first MR rank, you face a choice between these two branches.')">Copy</button></div>
+        <div class="script-block"><p id="s44">The Zephyrs are the public-facing, creative branch of the Ventarii. They host community events, manage archives, and oversee activity.</p><button onclick="copyAndHighlight('s44', 'The Zephyrs are the public-facing, creative branch of the Ventarii. They host community events, manage archives, and oversee activity.')">Copy</button></div>
+        <div class="script-block"><p id="s45">The Sentinels serve as the more combat-focused branch of the Ventarii. They host combat trainings, protect the temples, and organize raids.</p><button onclick="copyAndHighlight('s45', 'The Sentinels serve as the more combat-focused branch of the Ventarii. They host combat trainings, protect the temples, and organize raids.')">Copy</button></div>
+        <div class="script-block"><p id="s46">While combat prowess is a large part of their work, they are also enforcers and have the authority to demote those they deem unfit for their role.</p><button onclick="copyAndHighlight('s46', 'While combat prowess is a large part of their work, they are also enforcers and have the authority to demote those they deem unfit for their role.')">Copy</button></div>
+        <div class="script-block"><p id="s47">Questions about any of that?</p><button onclick="copyAndHighlight('s47', 'Questions about any of that?')">Copy</button></div>
+    </div>
+
+    <div class="section"><h2>PART IV - CONCLUSION</h2>
+        <div class="script-block"><p id="s48">This brings us to the end of the lecture. I will soon ask you to step forward and walk up the steps in front of you.</p><button onclick="copyAndHighlight('s48', 'This brings us to the end of the lecture. I will soon ask you to step forward and walk up the steps in front of you.')">Copy</button></div>
+        <div class="script-block"><p id="s49">By doing this, you agree to become a force for peace and protection and officially become a member of the Ventarii.</p><button onclick="copyAndHighlight('s49', 'By doing this, you agree to become a force for peace and protection and officially become a member of the Ventarii.')">Copy</button></div>
+        <div class="script-block"><p id="s50">Please rise and ascend the staircase.</p><button onclick="copyAndHighlight('s50', 'Please rise and ascend the staircase.')">Copy</button></div>
+        <div class="script-block"><p id="s51">Before we conclude, I want to inform you of a unique opportunity we have in the Ventarii.</p><button onclick="copyAndHighlight('s51', 'Before we conclude, I want to inform you of a unique opportunity we have in the Ventarii.')">Copy</button></div>
+        <div class="script-block"><p id="s52">After this exam, you will be able to enroll in the Ventarii Colleges, where we host classes and fun events exclusive to Ventarii rankers!</p><button onclick="copyAndHighlight('s52', 'After this exam, you will be able to enroll in the Ventarii Colleges, where we host classes and fun events exclusive to Ventarii rankers!')">Copy</button></div>
+        <div class="script-block"><p id="s53">We have new features coming soon, including a prestigious internship program for the most skilled Ventarii.</p><button onclick="copyAndHighlight('s53', 'We have new features coming soon, including a prestigious internship program for the most skilled Ventarii.')">Copy</button></div>
+        <div class="script-block"><p id="s54">Any questions before we officially conclude?</p><button onclick="copyAndHighlight('s54', 'Any questions before we officially conclude?')">Copy</button></div>
+        <div class="script-block"><p id="s55">Welcome to the Ventarii! Please be patient while I rank you up.</p><button onclick="copyAndHighlight('s55', 'Welcome to the Ventarii! Please be patient while I rank you up.')">Copy</button></div>
+        <div class="script-block"><p id="s56">Please reset and STS behind me for a group screenshot!</p><button onclick="copyAndHighlight('s56', 'Please reset and STS behind me for a group screenshot!')">Copy</button></div>
+        <div class="script-block"><p id="s57">Please remember that you now have a 24 hour cooldown before you can rank up again!</p><button onclick="copyAndHighlight('s57', 'Please remember that you now have a 24 hour cooldown before you can rank up again!')">Copy</button></div>
+        <div class="script-block"><p id="s58">Congratulations!</p><button onclick="copyAndHighlight('s58', 'Congratulations!')">Copy</button></div>
+        <div class="script-block"><p id="s59">Thank you for attending! Dismissed!</p><button onclick="copyAndHighlight('s59', 'Thank you for attending! Dismissed!')">Copy</button></div>
+    </div>
+
+    <script>
+        function copyAndHighlight(id, text) {
+            navigator.clipboard.writeText(text);
+            document.getElementById(id).parentElement.classList.add('highlighted');
+        }
+
+        function copyGuestScript(id) {
+            let ranks = document.getElementsByClassName('gRank');
+            let names = document.getElementsByClassName('gName');
+            let list = [];
+            for (let i = 0; i < ranks.length; i++) {
+                if (ranks[i].value && names[i].value) {
+                    list.push(ranks[i].value + " " + names[i].value);
+                }
+            }
+            
+            let guestString = "";
+            if (list.length === 0) {
+                guestString = "[No guests]";
+            } else if (list.length === 1) {
+                guestString = list[0];
+            } else {
+                let last = list.pop();
+                guestString = list.join(", ") + " and " + last;
+            }
+            
+            let fullText = "We are also joined by " + guestString + ".";
+            navigator.clipboard.writeText(fullText);
+            document.getElementById(id).parentElement.classList.add('highlighted');
+        }
+    </script>
+</body>
+</html>
